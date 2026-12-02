@@ -1,22 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tamalameque  - mi querida Tierra</title>
-    <!-- Fuente moderna similar a la de la imagen -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Magia de Navidad - Tradición y Alegría</title>
+    <!-- Fuentes modernas y festivas -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
-        /* Variables de color basadas en la imagen */
+        /* Variables de color navideñas */
         :root {
-            --bg-cream: #f7f9f5;        /* Fondo general suave */
-            --card-bg: #eef0ea;         /* Fondo de las tarjetas */
-            --green-primary: #1a4d31;   /* Verde oscuro para títulos y logo */
-            --text-dark: #1f2922;       /* Texto de títulos de tarjeta */
-            --text-muted: #525c55;      /* Texto de descripciones */
-            --border-light: #e2e6de;
+            --bg-snow: #fbf9f6;
+            /* Blanco cálido tipo nieve */
+            --card-bg: #ffffff;
+            /* Tarjetas blancas limpias */
+            --pine-green: #14452f;
+            /* Verde pino profundo */
+            --christmas-red: #b91c1c;
+            /* Rojo navideño elegante */
+            --gold-accent: #d97706;
+            /* Dorado festivo */
+            --text-dark: #1c2420;
+            /* Texto principal */
+            --text-muted: #57635c;
+            /* Texto secundario */
+            --border-light: #e6e2da;
         }
 
+        /* Corregido: selector universal '*' */
         * {
             margin: 0;
             padding: 0;
@@ -25,9 +38,43 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-cream);
+            background-color: var(--bg-snow);
             color: var(--text-dark);
             line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Efecto de Nieve Sutil --- */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #cbd5e1;
+            font-size: 1em;
+            user-select: none;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(105vh) translateX(20px) rotate(360deg);
+            }
         }
 
         /* --- Barra de Navegación --- */
@@ -37,135 +84,262 @@
             align-items: center;
             padding: 20px 6%;
             border-bottom: 1px solid var(--border-light);
-            background-color: var(--bg-cream);
+            background-color: rgba(251, 249, 246, 0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 1.25rem;
+            gap: 10px;
+            font-size: 1.35rem;
             font-weight: 700;
-            color: var(--green-primary);
+            color: var(--pine-green);
             text-decoration: none;
         }
 
+        .logo svg {
+            color: var(--christmas-red);
+        }
+
+        /* Enlaces de navegación para escritorio y menú desplegable */
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--christmas-red);
+        }
+
         .menu-btn {
+            display: none;
             background: none;
             border: none;
             cursor: pointer;
-            display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
             padding: 5px;
         }
 
         .menu-btn span {
             display: block;
-            width: 22px;
-            height: 2px;
-            background-color: var(--text-dark);
+            width: 24px;
+            height: 2.5px;
+            background-color: var(--pine-green);
             border-radius: 2px;
+            transition: 0.3s;
         }
 
         /* --- Sección Principal --- */
-        .gastronomia-section {
+        .navidad-section {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 70px 24px;
+            padding: 70px 24px 90px;
         }
 
         .section-header {
             text-align: center;
-            max-width: 620px;
-            margin: 0 auto 50px auto;
+            max-width: 650px;
+            margin: 0 auto 55px auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #fef2f2;
+            color: var(--christmas-red);
+            border: 1px solid #fecaca;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         .section-header h1 {
-            color: var(--green-primary);
-            font-size: 2.1rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--pine-green);
+            font-size: 2.75rem;
             font-weight: 700;
-            margin-bottom: 14px;
-            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            line-height: 1.2;
         }
 
         .section-header p {
             color: var(--text-muted);
-            font-size: 1rem;
+            font-size: 1.05rem;
         }
 
         /* --- Cuadrícula de Tarjetas --- */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+            gap: 30px;
         }
 
         .card {
             background-color: var(--card-bg);
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(26, 77, 49, 0.08);
+            transform: translateY(-7px);
+            box-shadow: 0 18px 32px rgba(20, 69, 47, 0.1);
+            border-color: #d1fae5;
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 230px;
         }
 
         .card-img {
             width: 100%;
-            height: 220px;
+            height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.06);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background-color: rgba(20, 69, 47, 0.9);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
         }
 
         .card-body {
-            padding: 24px;
+            padding: 26px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .card-body h2 {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            color: var(--text-dark);
+            color: var(--pine-green);
             margin-bottom: 10px;
         }
 
         .card-body p {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             color: var(--text-muted);
-            line-height: 1.55;
+            line-height: 1.6;
         }
 
-        /* --- Diseño Responsivo (Móviles y Tablets) --- */
+        /* --- Pie de página festivo --- */
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background-color: #f4f1ea;
+        }
+
+        footer span {
+            color: var(--christmas-red);
+            font-weight: 600;
+        }
+
+        /* --- Diseño Responsivo --- */
         @media (max-width: 900px) {
             .cards-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 680px) {
+            .menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-snow);
+                flex-direction: column;
+                padding: 20px 6%;
+                gap: 16px;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
             .cards-grid {
                 grid-template-columns: 1fr;
             }
+
             .section-header h1 {
-                font-size: 1.75rem;
+                font-size: 2.1rem;
             }
         }
     </style>
 </head>
+
 <body>
+
+    <!-- Contenedor de nieve animada -->
+    <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
 
     <!-- Encabezado / Barra superior -->
     <header class="navbar">
         <a href="#" class="logo">
-            <!-- Ícono SVG de árbol similar al de la imagen -->
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L5 12h4l-3 6h5v4h2v-4h5l-3-6h4L12 2z"/>
+            <!-- Ícono SVG de Pino Navideño con estrella -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 1l1.2 2.5L16 4l-2 2 .5 2.7L12 7.4 9.5 8.7 10 6 8 4l2.8-.5L12 1zm0 7l-6 7h3.5l-4.5 5h6v3h2v-3h6l-4.5-5H18l-6-7z" />
             </svg>
-            Tamalameque
+            Espíritu Navideño
         </a>
-        <button class="menu-btn" aria-label="Abrir menú">
+
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#tradiciones">Tradiciones</a></li>
+                <li><a href="#gastronomia">Cena Festiva</a></li>
+                <li><a href="#dulces">Postres</a></li>
+            </ul>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
             <span></span>
             <span></span>
             <span></span>
@@ -173,40 +347,63 @@
     </header>
 
     <!-- Contenido principal -->
-    <main class="gastronomia-section">
+    <main class="navidad-section">
         <div class="section-header">
-            <h1>mi querida Tierra</h1>
-            <p>La experiencia en tamalameque no está completa sin </p>
+            <span class="badge">✨ Felices Fiestas</span>
+            <h1>La Magia de la Navidad</h1>
+            <p>La época más especial del año no está completa sin el brillo de las luces, el calor del hogar y los
+                sabores tradicionales que nos reúnen en familia.</p>
         </div>
 
-        <div class="cards-grid">
-            <!-- Tarjeta 1 -->
+        <div class="cards-grid" id="tradiciones">
+            {% for item in publicaciones %}
             <article class="card">
-                <img src="https://www.las2orillas.co/wp-content/uploads/2017/04/tamalameque.jpg" alt="Sancocho de Gallina" class="card-img">
+                <div class="card-img-wrapper">
+                    <span class="card-tag">{{ item.categoria }}</span>
+                    <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" class="card-img">
+                </div>
                 <div class="card-body">
-                    <h2>parque</h2>
-                    <p>Parque Principal es el corazón histórico y social del casco urbano, ubicado frente a la tradicional Parroquia San Miguel Arcángel (una edificación colonial que data de 1720). Es un entorno tranquilo de bajo tráfico vehicular que sirve como punto de reunión para los habitantes y visitantes</p>
-            </article>
-
-            <!-- Tarjeta 2 -->
-            <article class="card">
-                <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80" alt="Arepa de Queso" class="card-img">
-                <div class="card-body">
-                    <h2>Arepa de Queso</h2>
-                    <p>Con abundante queso costeño derretido en su interior, dorada a la perfección. El desayuno ideal de los vallenatos.</p>
+                    <h2>{{ item.titulo }}</h2>
+                    <p>{{ item.descripcion }}</p>
                 </div>
             </article>
-
-            <!-- Tarjeta 3 -->
-            <article class="card">
-                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Dulces Típicos" class="card-img">
-                <div class="card-body">
-                    <h2>Dulces Típicos</h2>
-                    <p>Termina tu viaje con el sabor dulce del ñame, coco, maduro o leche. Tradición artesanal que endulza el paladar.</p>
-                </div>
-            </article>
+            {% empty %}
+            <p style="text-align: center; grid-column: 1 / -1;">Aún no hay publicaciones navideñas. ¡Créalas desde el
+                panel /admin/!</p>
+            {% endfor %}
         </div>
     </main>
 
+    <footer>
+        <p>Hecho con <span>♥</span> para celebrar la magia y alegría de la Navidad.</p>
+    </footer>
+
+    <!-- Script para menú móvil y efecto de nieve -->
+    <script>
+        // Menú desplegable en móvil
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Generador suave de copos de nieve
+        const snowContainer = document.getElementById('snowContainer');
+        const snowflakeCount = 28;
+
+        for (let i = 0; i < snowflakeCount; i++) {
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+            flake.textContent = '❄';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            snowContainer.appendChild(flake);
+        }
+    </script>
+
 </body>
+
 </html>

@@ -18,11 +18,17 @@ from django.contrib import admin
 from django.http import HttpResponse
 from django.urls import path
 from .  import views
+from proyecto import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('meque/', lambda request: HttpResponse("<center><h1>bienvenido a tamalameque </h1>")),
-    path('/', lambda request: HttpResponse("<center><h1>bienvenido a tamalameque Django </h1>")),
+    path('meque/', lambda request: HttpResponse("<center><h1>la navidad lo mas hermoso </h1>")),
+    path('/', lambda request: HttpResponse("<center><h1>la navidad  Django </h1>")),
     path('django/', views.dj_vista),
     path('tamalameque/', views.dj_tamalameque),
+]
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.index, name='index'),
 ]
