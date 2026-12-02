@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tamalameque  - mi querida Tierra</title>
+    <!-- Fuente moderna similar a la de la imagen -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de color basadas en la imagen */
+        :root {
+            --bg-cream: #f7f9f5;        /* Fondo general suave */
+            --card-bg: #eef0ea;         /* Fondo de las tarjetas */
+            --green-primary: #1a4d31;   /* Verde oscuro para títulos y logo */
+            --text-dark: #1f2922;       /* Texto de títulos de tarjeta */
+            --text-muted: #525c55;      /* Texto de descripciones */
+            --border-light: #e2e6de;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Barra de Navegación --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            border-bottom: 1px solid var(--border-light);
+            background-color: var(--bg-cream);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            text-decoration: none;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 5px;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        /* --- Sección Principal --- */
+        .gastronomia-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-header h1 {
+            color: var(--green-primary);
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- Cuadrícula de Tarjetas --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(26, 77, 49, 0.08);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-body h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* --- Diseño Responsivo (Móviles y Tablets) --- */
+        @media (max-width: 900px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado / Barra superior -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <!-- Ícono SVG de árbol similar al de la imagen -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L5 12h4l-3 6h5v4h2v-4h5l-3-6h4L12 2z"/>
+            </svg>
+            Tamalameque
+        </a>
+        <button class="menu-btn" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="gastronomia-section">
+        <div class="section-header">
+            <h1>mi querida Tierra</h1>
+            <p>La experiencia en tamalameque no está completa sin </p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Tarjeta 1 -->
+            <article class="card">
+                <img src="https://www.las2orillas.co/wp-content/uploads/2017/04/tamalameque.jpg" alt="Sancocho de Gallina" class="card-img">
+                <div class="card-body">
+                    <h2>parque</h2>
+                    <p>Parque Principal es el corazón histórico y social del casco urbano, ubicado frente a la tradicional Parroquia San Miguel Arcángel (una edificación colonial que data de 1720). Es un entorno tranquilo de bajo tráfico vehicular que sirve como punto de reunión para los habitantes y visitantes</p>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80" alt="Arepa de Queso" class="card-img">
+                <div class="card-body">
+                    <h2>Arepa de Queso</h2>
+                    <p>Con abundante queso costeño derretido en su interior, dorada a la perfección. El desayuno ideal de los vallenatos.</p>
+                </div>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Dulces Típicos" class="card-img">
+                <div class="card-body">
+                    <h2>Dulces Típicos</h2>
+                    <p>Termina tu viaje con el sabor dulce del ñame, coco, maduro o leche. Tradición artesanal que endulza el paladar.</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+</body>
+</html>
